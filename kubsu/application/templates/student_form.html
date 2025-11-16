@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Подача заявления - Студенту</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a5276 0%, #2874a6 30%, #ffffff 70%);
+      overflow: auto;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 5px 15px rgba(0, 0, 0, 0.07);
+      width: 100%;
+      max-width: 600px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      margin: 10px 0;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+
+    /* Эффект стекла */
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.8), 
+        transparent
+      );
+    }
+
+    /* Логотип в шапке */
+    .university-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(26, 82, 118, 0.3);
+      position: relative;
+    }
+
+    .university-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 25%;
+      width: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #1a5276, transparent);
+    }
+
+    .university-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1a5276;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      line-height: 1.3;
+    }
+
+    .university-subtitle {
+      font-size: 15px;
+      color: #2874a6;
+      margin: 8px 0 0 0;
+      font-weight: 600;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1a5276;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #1a5276;
+      font-size: 14px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid rgba(225, 232, 237, 0.8);
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: #1a5276;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(26, 82, 118, 0.15);
+      background: white;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      background: rgba(248, 249, 250, 0.7);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid rgba(225, 232, 237, 0.5);
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 110px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .radio-option:hover {
+      background: rgba(26, 82, 118, 0.1);
+      border-color: #1a5276;
+    }
+
+    .radio-option input[type="radio"] {
+      margin-right: 8px;
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .radio-option label {
+      margin: 0;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      flex: 1;
+      padding: 4px 0;
+    }
+
+    /* Улучшенные стили для кликабельной области */
+    .radio-label {
+      display: inline-block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Стиль для активной радио-кнопки */
+    .radio-option input[type="radio"]:checked + label {
+      color: #1a5276;
+      font-weight: 600;
+    }
+
+    .radio-option input[type="radio"]:checked ~ .radio-option {
+      background: rgba(26, 82, 118, 0.15);
+      border-color: #1a5276;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1a5276, #2874a6);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(26, 82, 118, 0.3);
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #154360, #1a5276);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 82, 118, 0.4);
+    }
+
+    .messages {
+      margin-bottom: 15px;
+    }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background: rgba(212, 237, 218, 0.9);
+      color: #155724;
+      border-color: rgba(195, 230, 203, 0.8);
+      border-left: 4px solid #28a745;
+    }
+
+    .alert-error {
+      background: rgba(248, 215, 218, 0.9);
+      color: #721c24;
+      border-color: rgba(245, 198, 203, 0.8);
+      border-left: 4px solid #dc3545;
+    }
+
+    .teacher-link {
+      text-align: center;
+      margin-top: 20px;
+      padding: 12px;
+      background: rgba(248, 249, 250, 0.7);
+      border-radius: 8px;
+      border: 1px solid rgba(225, 232, 237, 0.5);
+    }
+
+    .teacher-link a {
+      color: #1a5276;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .teacher-link a:hover {
+      color: #154360;
+    }
+
+    /* Анимация появления формы */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-container {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Скрываем скроллбар для красоты */
+    .form-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .form-container::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 3px;
+    }
+
+    .form-container::-webkit-scrollbar-thumb {
+      background: rgba(26, 82, 118, 0.5);
+      border-radius: 3px;
+    }
+
+    .form-container::-webkit-scrollbar-thumb:hover {
+      background: rgba(26, 82, 118, 0.7);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      
+      .form-container {
+        padding: 25px 20px;
+        margin: 5px 0;
+      }
+      
+      .university-title {
+        font-size: 20px;
+      }
+      
+      .university-subtitle {
+        font-size: 14px;
+      }
+      
+      .radio-group {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .radio-option {
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .university-title {
+        font-size: 18px;
+      }
+      
+      h2 {
+        font-size: 22px;
+      }
+
+      .form-container {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <!-- Шапка с логотипом университета -->
+    <div class="university-header">
+      <div class="university-title">КУБАНСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ</div>
+      <div class="university-subtitle">Факультет компьютерных технологий и прикладной математики</div>
+    </div>
+    
+    <h2>Подача заявления на научную работу</h2>
+    
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags %}{{ message.tags }}{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      
+      <!-- Тип работы -->
+      <div class="form-group">
+        <label>Тип работы:</label>
+        <div class="radio-group">
+          {% for value, text in form.work_type.field.choices %}
+          <div class="radio-option">
+            <input type="radio" id="work_type_{{ forloop.counter }}" name="work_type" value="{{ value }}" 
+                   {% if form.work_type.value == value %}checked{% endif %} required>
+            <label for="work_type_{{ forloop.counter }}" class="radio-label">{{ text }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Направление -->
+      <div class="form-group">
+        <label for="id_direction">Направление:</label>
+        {{ form.direction }}
+      </div>
+
+      <!-- ФИО -->
+      <div class="form-group">
+        <label for="id_fullname">ФИО:</label>
+        {{ form.fullname }}
+      </div>
+
+      <!-- Форма обучения -->
+      <div class="form-group">
+        <label for="id_form_of_education">Форма обучения:</label>
+        {{ form.form_of_education }}
+      </div>
+
+      <!-- Научный руководитель -->
+      <div class="form-group">
+        <label for="id_head">Научный руководитель:</label>
+        {{ form.head }}
+      </div>
+
+      <!-- Тема работы -->
+      <div class="form-group">
+        <label for="id_topic">Тема работы:</label>
+        {{ form.topic }}
+      </div>
+
+      <!-- Согласовано с руководителем -->
+      <div class="form-group">
+        <label>Согласовано с руководителем:</label>
+        <div class="radio-group">
+          {% for value, text in form.approved.field.choices %}
+          <div class="radio-option">
+            <input type="radio" id="approved_{{ value }}" name="approved" value="{{ value }}" 
+                   {% if form.approved.value == value %}checked{% endif %} required>
+            <label for="approved_{{ value }}" class="radio-label">{{ text }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Наличие заявления -->
+      <div class="form-group">
+        <label>Наличие заявления:</label>
+        <div class="radio-group">
+          {% for value, text in form.statement.field.choices %}
+          <div class="radio-option">
+            <input type="radio" id="statement_{{ value }}" name="statement" value="{{ value }}" 
+                   {% if form.statement.value == value %}checked{% endif %} required>
+            <label for="statement_{{ value }}" class="radio-label">{{ text }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Группа -->
+      <div class="form-group">
+        <label for="id_group">Группа:</label>
+        {{ form.group }}
+      </div>
+
+      <button type="submit" class="submit-btn">Отправить заявление</button>
+    </form>
+
+    <div class="teacher-link">
+      <a href="{% url 'teacher_dashboard' %}">📊 Перейти к таблице заявлений (для преподавателей)</a>
+    </div>
+  </div>
+</body>
+</html>
